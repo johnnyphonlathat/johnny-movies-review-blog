@@ -2,86 +2,86 @@ const blogPosts = [
   {
     id: 1,
     image:
-      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
-    category: "C# Basics",
-    title: "Getting Started with C# and .NET",
+      "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80",
+    category: "Sci-Fi",
+    title: "Dune: Part Two — A World Worth Getting Lost In",
     description:
-      "A beginner-friendly introduction to C#, the .NET platform, and the tools you need to build your first application.",
+      "A vast, patient spectacle where sound, scale, and striking images turn a familiar hero's journey into something immersive.",
     author: "Johnny P.",
-    date: "11 September 2024",
+    date: "12 March 2024",
     likes: 321,
     content:
-      "Learn how to set up a .NET project, understand the basic structure of a C# program, and write your first lines of code.",
+      "A spoiler-free look at the performances, world-building, and visual craft behind Denis Villeneuve's desert epic.",
   },
   {
     id: 2,
     image:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
-    category: "Programming",
-    title: "Understanding Variables and Data Types",
+      "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=1200&q=80",
+    category: "Drama",
+    title: "Past Lives — The Quiet Weight of What-If",
     description:
-      "Explore the data types you'll use every day in C# and learn how to choose the right variable for your values.",
+      "A tender, understated story that finds its biggest emotions in pauses, glances, and the paths life leaves unexplored.",
     author: "Johnny P.",
-    date: "18 September 2024",
+    date: "20 February 2024",
     likes: 248,
     content:
-      "This guide covers common C# types, variable declarations, and simple examples for working with values safely.",
+      "A spoiler-free reflection on Celine Song's intimate debut, its performances, and its thoughtful sense of time.",
   },
   {
     id: 3,
     image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
-    category: "Best Practices",
-    title: "Writing Cleaner Code with Methods",
+      "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=80",
+    category: "Animation",
+    title: "Spider-Man: Across the Spider-Verse — Pure Comic-Book Energy",
     description:
-      "Break complex programs into small, reusable methods that are easier to understand, test, and maintain.",
+      "An inventive visual whirlwind with a big heart, turning every frame into a playground for its characters and ideas.",
     author: "Johnny P.",
-    date: "25 September 2024",
+    date: "5 June 2023",
     likes: 196,
     content:
-      "Discover how parameters, return values, and clear method names help keep your C# projects organized.",
+      "A spoiler-free review of the film's bold animation, emotional core, and cliffhanger ending.",
   },
   {
     id: 4,
     image:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-    category: "C# Basics",
-    title: "A Practical Guide to Classes and Objects",
+      "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=80",
+    category: "Action",
+    title: "The Batman — A Rain-Soaked Detective Story",
     description:
-      "Learn the fundamentals of object-oriented programming by creating classes and working with objects in C#.",
+      "A moody, methodical take on Gotham that leans into detective work, atmosphere, and a compelling lead performance.",
     author: "Johnny P.",
-    date: "2 October 2024",
+    date: "8 March 2022",
     likes: 174,
     content:
-      "Build a foundation in classes, properties, and constructors with practical examples you can adapt to your own apps.",
+      "A spoiler-free look at Matt Reeves' noir-inspired direction, its version of Gotham, and its measured pace.",
   },
   {
     id: 5,
     image:
-      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80",
-    category: "Problem Solving",
-    title: "Make Debugging Less Intimidating",
+      "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80",
+    category: "Sci-Fi",
+    title: "Everything Everywhere All at Once — Chaos with a Heart",
     description:
-      "Use breakpoints and a few systematic steps to find the cause of bugs and understand what your code is doing.",
+      "A wonderfully strange multiverse adventure that balances absurd comedy with a sincere story about family and connection.",
     author: "Johnny P.",
-    date: "9 October 2024",
+    date: "25 March 2022",
     likes: 143,
     content:
-      "Follow a repeatable debugging workflow, inspect values as your program runs, and fix errors with confidence.",
+      "A spoiler-free appreciation of the Daniels' maximalist style, inventive performances, and unexpectedly warm center.",
   },
   {
     id: 6,
     image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
-    category: "Learning",
-    title: "Building a Consistent Coding Habit",
+      "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80",
+    category: "Drama",
+    title: "The Holdovers — A Winter Story with Warmth",
     description:
-      "Small, focused practice sessions can make learning programming more sustainable and help you keep making progress.",
+      "A funny, bittersweet character piece whose odd trio gradually finds comfort in an unexpected holiday together.",
     author: "Johnny P.",
-    date: "16 October 2024",
+    date: "10 November 2023",
     likes: 128,
     content:
-      "Try a practical routine for setting learning goals, practicing concepts, and reflecting on what you build.",
+      "A spoiler-free review of Alexander Payne's throwback style, the central performances, and its wintry atmosphere.",
   },
 ];
 
