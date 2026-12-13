@@ -1,5 +1,10 @@
-import { ChevronDown, Search } from "lucide-react";
+import { Search } from "lucide-react";
+import { useState } from "react";
 import BlogCard from "./BlogCard";
+import {
+  DesktopCategoryFilter,
+  MobileCategoryFilter,
+} from "./CategoryFilter";
 import blogPosts from "../data/blogPosts";
 
 const categories = [
@@ -25,6 +30,12 @@ function SearchField() {
 }
 
 export default function ArticleSection() {
+  const [selectedCategory, setSelectedCategory] = useState(categories[0]);
+  const filteredPosts =
+    selectedCategory === categories[0]
+      ? blogPosts
+      : blogPosts.filter((post) => post.category === selectedCategory);
+
   return (
     <section
       aria-labelledby="latest-articles-heading"
@@ -43,30 +54,16 @@ export default function ArticleSection() {
           </h2>
         </div>
         <span className="hidden text-sm text-[#928d85] sm:block">
-          {blogPosts.length} reviews
+          {filteredPosts.length} reviews
         </span>
       </div>
 
       <div className="flex flex-col gap-4 rounded-2xl bg-[#242220] p-4 md:flex-row md:items-center md:justify-between">
-        <div
-          className="hidden items-center gap-1 overflow-x-auto md:flex"
-          role="group"
-          aria-label="Filter reviews by category"
-        >
-          {categories.map((category, index) => (
-            <button
-              key={category}
-              type="button"
-              className={`shrink-0 rounded-lg px-4 py-2 text-sm transition-colors ${
-                index === 0
-                  ? "bg-[#d58a45] font-medium text-[#17120d]"
-                  : "text-[#c6c0b7] hover:bg-[#35312d] hover:text-[#f5f1eb]"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
+        <DesktopCategoryFilter
+          categories={categories}
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
+        />
 
         <div className="hidden w-full md:flex md:justify-end">
           <SearchField />
@@ -74,30 +71,16 @@ export default function ArticleSection() {
 
         <div className="flex flex-col gap-4 md:hidden">
           <SearchField />
-          <label className="flex flex-col gap-2 text-sm text-[#c6c0b7]">
-            <span>Category</span>
-            <span className="relative">
-              <select
-                className="h-11 w-full appearance-none rounded-lg border border-[#45413d] bg-[#121110] px-4 pr-10 text-[#f5f1eb] outline-none focus:border-[#d58a45] focus:ring-2 focus:ring-[#d58a45]/30"
-                defaultValue={categories[0]}
-              >
-                {categories.map((category) => (
-                  <option key={category} value={category}>
-                    {category}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#928d85]"
-              />
-            </span>
-          </label>
+          <MobileCategoryFilter
+            categories={categories}
+            selectedCategory={selectedCategory}
+            onSelectCategory={setSelectedCategory}
+          />
         </div>
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-        {blogPosts.map((post) => (
+        {filteredPosts.map((post) => (
           <BlogCard
             key={post.id}
             image={post.image}
