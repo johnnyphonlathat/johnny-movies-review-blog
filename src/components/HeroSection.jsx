@@ -1,28 +1,33 @@
 
 export default function HeroSection() {
   return (
-    <section className="mt-12 flex flex-col items-center gap-10 rounded-[20px] border border-[#5541a8] bg-[#151532] p-6 sm:p-10 lg:flex-row">
+    <section id="about" className="mt-12 flex flex-col items-center gap-10 rounded-[20px] border border-[#393531] bg-[#191817] p-6 sm:p-10 lg:flex-row">
       <div className="flex-1">
-        <h1 className="text-4xl font-bold text-white sm:text-[45px]">
-          Welcome to my
-          <span className="text-[#a78bfa]"> C# World!</span>
+        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-[#d58a45]">
+          A little more than a rating
+        </p>
+        <h1 className="text-4xl font-bold leading-tight text-[#f5f1eb] sm:text-[45px]">
+          Stories worth
+          <span className="text-[#d58a45]"> staying for.</span>
         </h1>
 
-        <p className="my-5 leading-[1.8] text-[#aaa]">
-          บันทึกการเดินทางของผมในการเรียนรู้ C#
-          และ Programming ตั้งแต่พื้นฐาน
+        <p className="my-5 max-w-xl leading-[1.8] text-[#b8b1a8]">
+          บันทึกรีวิวหนัง มุมมองหลังดูจบ และเรื่องราวเบื้องหลังที่ทำให้แต่ละเรื่องน่าจดจำ
         </p>
 
-        <button className="cursor-pointer rounded-[10px] border-0 bg-[#6d28d9] px-[25px] py-[14px] text-white transition-colors hover:bg-[#7c3aed]">
-          Explore My Blog →
-        </button>
+        <a
+          className="inline-flex rounded-[10px] bg-[#d58a45] px-[25px] py-[14px] font-medium text-[#17120d] no-underline transition-colors hover:bg-[#e6a462]"
+          href="#latest-articles-heading"
+        >
+          Explore reviews →
+        </a>
       </div>
 
       <div className="w-full flex-1">
         <img
           className="h-[350px] w-full rounded-[15px] object-cover"
-          src="https://media.licdn.com/dms/image/v2/D5612AQFOy9YRYwot4Q/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1710593012614?e=2147483647&v=beta&t=P_y6NoM8gl6VOuivuV8fmIBtHzPMIfqvY7Usa-l44j4"
-          alt="Programming"
+          src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=85"
+          alt="Rows of seats in a cinema"
         />
       </div>
     </section>
