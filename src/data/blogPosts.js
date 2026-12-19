@@ -3,85 +3,85 @@ const blogPosts = [
     id: 1,
     image:
       "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80",
-    category: "Sci-Fi",
-    title: "Dune: Part Two — A World Worth Getting Lost In",
+    category: "Avengers",
+    title: "Avengers: Infinity War — When the Universe Is on the Line",
     description:
-      "A vast, patient spectacle where sound, scale, and striking images turn a familiar hero's journey into something immersive.",
+      "รวมฮีโร่หลายทีมไว้ในภารกิจเดียว ดูเพื่อทบทวนความสัมพันธ์ของตัวละครและเดิมพันก่อนเข้าสู่เรื่องราวถัดไป",
     author: "Johnny P.",
     date: "12 March 2024",
     likes: 321,
     content:
-      "A spoiler-free look at the performances, world-building, and visual craft behind Denis Villeneuve's desert epic.",
+      "รีวิวแบบไม่สปอยล์ ชวนดูเคมีของทีม การตัดสินใจ และเดิมพันที่ยกระดับเรื่องราวของเหล่าฮีโร่",
   },
   {
     id: 2,
     image:
       "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=1200&q=80",
-    category: "Drama",
-    title: "Past Lives — The Quiet Weight of What-If",
+    category: "Avengers",
+    title: "Avengers: Endgame — The Weight of a Last Stand",
     description:
-      "A tender, understated story that finds its biggest emotions in pauses, glances, and the paths life leaves unexplored.",
+      "บทสรุปการเดินทางของเหล่าฮีโร่ที่ผสมฉากยิ่งใหญ่เข้ากับเรื่องของการสูญเสีย มรดก และการก้าวต่อไป",
     author: "Johnny P.",
     date: "20 February 2024",
     likes: 248,
     content:
-      "A spoiler-free reflection on Celine Song's intimate debut, its performances, and its thoughtful sense of time.",
+      "รีวิวแบบไม่สปอยล์ เน้นช่วงเวลาสำคัญของทีมและเหตุผลที่ตอนจบของเรื่องยังตราตรึงใจ",
   },
   {
     id: 3,
     image:
       "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=80",
-    category: "Animation",
-    title: "Spider-Man: Across the Spider-Verse — Pure Comic-Book Energy",
+    category: "Captain America",
+    title: "Captain America: Civil War — When Heroes Disagree",
     description:
-      "An inventive visual whirlwind with a big heart, turning every frame into a playground for its characters and ideas.",
+      "ความขัดแย้งของฮีโร่ที่ชวนคิดเรื่องความรับผิดชอบ ความภักดี และผลของการตัดสินใจ",
     author: "Johnny P.",
     date: "5 June 2023",
     likes: 196,
     content:
-      "A spoiler-free review of the film's bold animation, emotional core, and cliffhanger ending.",
+      "รีวิวแบบไม่สปอยล์ พร้อมชวนสังเกตความสัมพันธ์ของตัวละคร ก่อนติดตามเหตุการณ์ที่อาจเปลี่ยนทีมฮีโร่อีกครั้ง",
   },
   {
     id: 4,
     image:
       "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=80",
-    category: "Action",
-    title: "The Batman — A Rain-Soaked Detective Story",
+    category: "Doctor Strange",
+    title: "Doctor Strange in the Multiverse of Madness — Worlds Beyond",
     description:
-      "A moody, methodical take on Gotham that leans into detective work, atmosphere, and a compelling lead performance.",
+      "การผจญภัยเหนือธรรมชาติที่พาไปรู้จักโลกคู่ขนาน อันตรายของพลัง และผลของการก้าวสู่สิ่งที่ไม่รู้จัก",
     author: "Johnny P.",
     date: "8 March 2022",
     likes: 174,
     content:
-      "A spoiler-free look at Matt Reeves' noir-inspired direction, its version of Gotham, and its measured pace.",
+      "รีวิวแบบไม่สปอยล์ถึงภาพและแนวคิดเรื่องพหุจักรวาล ซึ่งช่วยปูพื้นก่อนดูเรื่องราวที่เชื่อมหลายโลกเข้าด้วยกัน",
   },
   {
     id: 5,
     image:
-      "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80",
-    category: "Sci-Fi",
-    title: "Everything Everywhere All at Once — Chaos with a Heart",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMXm9ig_HEl9Jpg6tpG9G6ueY44dJz-Mbk_zJJlQvQuYiGVGMe",
+    category: "Doomsday Prep",
+    title: "Avengers: Doomsday — A Spoiler-Free Watchlist",
     description:
-      "A wonderfully strange multiverse adventure that balances absurd comedy with a sincere story about family and connection.",
+      "เตรียมตัวก่อนดู Avengers: Doomsday ด้วยลิสต์หนังที่ควรทบทวน ทั้งเรื่องทีมฮีโร่ มรดก และพหุจักรวาล",
     author: "Johnny P.",
     date: "25 March 2022",
     likes: 143,
     content:
-      "A spoiler-free appreciation of the Daniels' maximalist style, inventive performances, and unexpectedly warm center.",
+      "คู่มือรับชมแบบไม่สปอยล์ ช่วยทบทวนเรื่องราวสำคัญของจักรวาลฮีโร่ก่อนเข้าโรง",
   },
   {
     id: 6,
     image:
       "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80",
-    category: "Drama",
-    title: "The Holdovers — A Winter Story with Warmth",
+    category: "Fantastic Four",
+    title: "The Fantastic Four: First Steps — A New Family of Heroes",
     description:
-      "A funny, bittersweet character piece whose odd trio gradually finds comfort in an unexpected holiday together.",
+      "เรื่องราวการเริ่มต้นของทีมฮีโร่ที่พูดถึงครอบครัว การค้นพบ และการเผชิญโลกที่ใหญ่กว่าเดิม",
     author: "Johnny P.",
     date: "10 November 2023",
     likes: 128,
     content:
-      "A spoiler-free review of Alexander Payne's throwback style, the central performances, and its wintry atmosphere.",
+      "แนะนำทีมและโลกของพวกเขาแบบไม่สปอยล์ เป็นอีกเรื่องที่ช่วยเติมเต็มลิสต์เตรียมดูก่อน Doomsday",
   },
 ];
 
