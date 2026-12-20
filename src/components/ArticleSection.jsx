@@ -3,16 +3,8 @@ import { Search, X } from "lucide-react";
 import { useState } from "react";
 import BlogCard from "./BlogCard";
 import { BlogPostCategory, BlogPostMetadata } from "./BlogPostInfo";
-import {
-  DesktopCategoryFilter,
-  MobileCategoryFilter,
-} from "./CategoryFilter";
-import blogPosts from "../data/blogPosts";
-
-const categories = [
-  "Highlight",
-  ...new Set(blogPosts.map((post) => post.category)),
-];
+import { CategoryFilter } from "./CategoryFilter";
+import useBlogPosts from "../hooks/useBlogPosts";
 
 function SearchField({ value, onChange }) {
   return (
@@ -33,25 +25,102 @@ function SearchField({ value, onChange }) {
   );
 }
 
-export default function ArticleSection() {
-  const [selectedCategory, setSelectedCategory] = useState(categories[0]);
-  const [selectedPost, setSelectedPost] = useState(null);
-  const [searchQuery, setSearchQuery] = useState("");
-  const normalizedQuery = searchQuery.trim().toLowerCase();
-  const filteredPosts = blogPosts.filter((post) => {
-    const matchesCategory =
-      selectedCategory === "Highlight" || post.category === selectedCategory;
-    const searchableText = [
-      post.title,
-      post.category,
-      post.description,
-      post.content,
-    ]
-      .join(" ")
-      .toLowerCase();
+function ArticleResults({ isLoading, error, posts, onReadMore, onRetry }) {
+  const messageClassName =
+    "col-span-full rounded-xl border border-hero-border bg-hero-panel-raised p-8 text-center text-hero-muted";
 
-    return matchesCategory && searchableText.includes(normalizedQuery);
-  });
+  if (isLoading) {
+    return (
+      <p role="status" className={messageClassName}>
+        กำลังโหลดบทความ...
+      </p>
+    );
+  }
+
+  if (error) {
+    return (
+      <div role="alert" className={messageClassName}>
+        <p>{error}</p>
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-4 rounded-lg bg-hero-red px-4 py-2 font-semibold text-white transition-colors hover:bg-hero-red/85"
+        >
+          ลองอีกครั้ง
+        </button>
+      </div>
+    );
+  }
+
+  if (posts.length === 0) {
+    return (
+      <p role="status" className={messageClassName}>
+        ไม่พบบทความที่ตรงกับคำค้นหาหรือหมวดหมู่ที่เลือก
+      </p>
+    );
+  }
+
+  return posts.map((post) => (
+    <BlogCard key={post.id} post={post} onReadMore={onReadMore} />
+  ));
+}
+
+function ArticlePagination({
+  currentPage,
+  totalPages,
+  isLoading,
+  error,
+  onPageChange,
+}) {
+  if (isLoading || error || totalPages <= 1) {
+    return null;
+  }
+
+  return (
+    <nav
+      aria-label="เปลี่ยนหน้าบทความ"
+      className="mt-6 flex items-center justify-center gap-4"
+    >
+      <button
+        type="button"
+        disabled={currentPage === 1}
+        onClick={() => onPageChange((page) => page - 1)}
+        className="rounded-lg border border-hero-border px-4 py-2 text-sm text-hero-foreground transition-colors hover:border-hero-blue disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        ก่อนหน้า
+      </button>
+      <span className="text-sm text-hero-muted">
+        หน้า {currentPage} จาก {totalPages}
+      </span>
+      <button
+        type="button"
+        disabled={currentPage === totalPages}
+        onClick={() => onPageChange((page) => page + 1)}
+        className="rounded-lg border border-hero-border px-4 py-2 text-sm text-hero-foreground transition-colors hover:border-hero-blue disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        ถัดไป
+      </button>
+    </nav>
+  );
+}
+
+export default function ArticleSection() {
+  const [selectedPost, setSelectedPost] = useState(null);
+  const {
+    categories,
+    currentPage,
+    error,
+    isLoading,
+    posts,
+    retry,
+    searchPosts,
+    searchQuery,
+    selectCategory,
+    selectedCategory,
+    setCurrentPage,
+    totalPages,
+    totalPosts,
+  } = useBlogPosts();
 
   return (
     <section
@@ -71,49 +140,37 @@ export default function ArticleSection() {
           </h2>
         </div>
         <span className="hidden text-sm text-hero-muted sm:block">
-          {filteredPosts.length} เรื่อง
+          {totalPosts} เรื่อง
         </span>
       </div>
 
       <div className="flex flex-col gap-4 rounded-2xl border border-hero-border/70 bg-hero-panel-raised p-4 md:flex-row md:items-center md:justify-between">
-        <DesktopCategoryFilter
+        <CategoryFilter
           categories={categories}
           selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
+          onSelectCategory={selectCategory}
         />
 
-        <div className="hidden w-full md:flex md:justify-end">
-          <SearchField value={searchQuery} onChange={setSearchQuery} />
-        </div>
-
-        <div className="flex flex-col gap-4 md:hidden">
-          <SearchField value={searchQuery} onChange={setSearchQuery} />
-          <MobileCategoryFilter
-            categories={categories}
-            selectedCategory={selectedCategory}
-            onSelectCategory={setSelectedCategory}
-          />
-        </div>
+        <SearchField value={searchQuery} onChange={searchPosts} />
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-        {filteredPosts.length > 0 ? (
-          filteredPosts.map((post) => (
-            <BlogCard
-              key={post.id}
-              post={post}
-              onReadMore={setSelectedPost}
-            />
-          ))
-        ) : (
-          <p
-            role="status"
-            className="col-span-full rounded-xl border border-hero-border bg-hero-panel-raised p-8 text-center text-hero-muted"
-          >
-            ไม่พบหนังที่ตรงกับคำค้นหาหรือหมวดหมู่ที่เลือก
-          </p>
-        )}
+        <ArticleResults
+          isLoading={isLoading}
+          error={error}
+          posts={posts}
+          onReadMore={setSelectedPost}
+          onRetry={retry}
+        />
       </div>
+
+      <ArticlePagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        isLoading={isLoading}
+        error={error}
+        onPageChange={setCurrentPage}
+      />
 
       <Dialog.Root
         open={Boolean(selectedPost)}
