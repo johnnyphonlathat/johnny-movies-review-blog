@@ -3,10 +3,7 @@ import { Search, X } from "lucide-react";
 import { useState } from "react";
 import BlogCard from "./BlogCard";
 import { BlogPostCategory, BlogPostMetadata } from "./BlogPostInfo";
-import {
-  DesktopCategoryFilter,
-  MobileCategoryFilter,
-} from "./CategoryFilter";
+import { CategoryFilter } from "./CategoryFilter";
 import useBlogPosts from "../hooks/useBlogPosts";
 
 function SearchField({ value, onChange }) {
@@ -148,24 +145,13 @@ export default function ArticleSection() {
       </div>
 
       <div className="flex flex-col gap-4 rounded-2xl border border-hero-border/70 bg-hero-panel-raised p-4 md:flex-row md:items-center md:justify-between">
-        <DesktopCategoryFilter
+        <CategoryFilter
           categories={categories}
           selectedCategory={selectedCategory}
           onSelectCategory={selectCategory}
         />
 
-        <div className="hidden w-full md:flex md:justify-end">
-          <SearchField value={searchQuery} onChange={searchPosts} />
-        </div>
-
-        <div className="flex flex-col gap-4 md:hidden">
-          <SearchField value={searchQuery} onChange={searchPosts} />
-          <MobileCategoryFilter
-            categories={categories}
-            selectedCategory={selectedCategory}
-            onSelectCategory={selectCategory}
-          />
-        </div>
+        <SearchField value={searchQuery} onChange={searchPosts} />
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
