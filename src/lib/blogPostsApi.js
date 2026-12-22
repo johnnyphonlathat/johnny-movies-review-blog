@@ -31,3 +31,19 @@ export async function fetchBlogPosts({
 
   return data;
 }
+
+export async function fetchBlogPost(id, { signal } = {}) {
+  const { data } = await axios.get(`${API_URL}/${id}`, { signal });
+
+  if (
+    !data ||
+    String(data.id) !== String(id) ||
+    typeof data.title !== "string" ||
+    typeof data.content !== "string" ||
+    !Number.isFinite(data.likes)
+  ) {
+    throw new Error("รูปแบบข้อมูลบทความจากเซิร์ฟเวอร์ไม่ถูกต้อง");
+  }
+
+  return data;
+}
