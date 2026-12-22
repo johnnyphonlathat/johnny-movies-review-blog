@@ -7,9 +7,9 @@ import {
 } from "./ui/dropdown-menu";
 
 const navLinks = [
-  { label: "Home", href: "#" },
-  { label: "Reviews", href: "#latest-articles-heading" },
-  { label: "About", href: "#about" },
+  { label: "Home", href: "/" },
+  { label: "Reviews", href: "/#latest-articles-heading" },
+  { label: "About", href: "/#about" },
 ];
 
 const navLinkClassName =

@@ -1,8 +1,5 @@
-import { Dialog } from "@base-ui/react/dialog";
-import { Search, X } from "lucide-react";
-import { useState } from "react";
+import { Search } from "lucide-react";
 import BlogCard from "./BlogCard";
-import { BlogPostCategory, BlogPostMetadata } from "./BlogPostInfo";
 import { CategoryFilter } from "./CategoryFilter";
 import useBlogPosts from "../hooks/useBlogPosts";
 
@@ -25,7 +22,7 @@ function SearchField({ value, onChange }) {
   );
 }
 
-function ArticleResults({ isLoading, error, posts, onReadMore, onRetry }) {
+function ArticleResults({ isLoading, error, posts, onRetry }) {
   const messageClassName =
     "col-span-full rounded-xl border border-hero-border bg-hero-panel-raised p-8 text-center text-hero-muted";
 
@@ -60,9 +57,7 @@ function ArticleResults({ isLoading, error, posts, onReadMore, onRetry }) {
     );
   }
 
-  return posts.map((post) => (
-    <BlogCard key={post.id} post={post} onReadMore={onReadMore} />
-  ));
+  return posts.map((post) => <BlogCard key={post.id} post={post} />);
 }
 
 function ArticlePagination({
@@ -105,7 +100,6 @@ function ArticlePagination({
 }
 
 export default function ArticleSection() {
-  const [selectedPost, setSelectedPost] = useState(null);
   const {
     categories,
     currentPage,
@@ -159,7 +153,6 @@ export default function ArticleSection() {
           isLoading={isLoading}
           error={error}
           posts={posts}
-          onReadMore={setSelectedPost}
           onRetry={retry}
         />
       </div>
@@ -172,54 +165,6 @@ export default function ArticleSection() {
         onPageChange={setCurrentPage}
       />
 
-      <Dialog.Root
-        open={Boolean(selectedPost)}
-        onOpenChange={(open) => {
-          if (!open) setSelectedPost(null);
-        }}
-      >
-        <Dialog.Portal>
-          <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm" />
-          <Dialog.Viewport className="fixed inset-0 z-50 grid place-items-center overflow-y-auto p-4">
-            <Dialog.Popup className="relative my-auto max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-hero-border bg-hero-panel shadow-[0_24px_80px_rgba(0,0,0,0.6)]">
-              {selectedPost && (
-                <>
-                  <img
-                    className="max-h-72 w-full object-cover"
-                    src={selectedPost.image}
-                    alt={selectedPost.title}
-                  />
-                  <div className="p-6 sm:p-8">
-                    <div className="mb-4 flex items-start justify-between gap-4">
-                      <BlogPostCategory category={selectedPost.category} />
-                      <Dialog.Close
-                        aria-label="ปิดรายละเอียดรีวิว"
-                        className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-hero-muted transition-colors hover:bg-hero-blue/15 hover:text-hero-foreground focus-visible:outline-2 focus-visible:outline-hero-blue"
-                      >
-                        <X aria-hidden="true" className="size-5" />
-                      </Dialog.Close>
-                    </div>
-
-                    <Dialog.Title className="text-2xl font-bold leading-tight text-hero-foreground sm:text-3xl">
-                      {selectedPost.title}
-                    </Dialog.Title>
-                    <Dialog.Description className="mt-4 border-l-2 border-hero-blue pl-4 text-base font-medium leading-7 text-hero-foreground">
-                      {selectedPost.description}
-                    </Dialog.Description>
-                    <p className="mt-5 text-[15px] leading-7 text-hero-muted sm:text-base">
-                      {selectedPost.content}
-                    </p>
-
-                    <div className="mt-6">
-                      <BlogPostMetadata post={selectedPost} showLikes />
-                    </div>
-                  </div>
-                </>
-              )}
-            </Dialog.Popup>
-          </Dialog.Viewport>
-        </Dialog.Portal>
-      </Dialog.Root>
     </section>
   );
 }
