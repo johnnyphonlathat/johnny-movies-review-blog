@@ -3,6 +3,7 @@ import  NavBar  from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import ArticleSection from "./components/ArticleSection";
 import BlogPostPage, { NotFoundPage } from "./components/BlogPostPage";
+import { Toaster } from "sonner";
 
 function getRoute(pathname) {
   const postMatch = pathname.match(/^\/posts\/(\d+)\/?$/);
@@ -38,6 +39,7 @@ function App() {
         </main>
         <Footer />
       </div>
+      <Toaster theme="dark" position="top-right" richColors />
     </div>
   );
 }

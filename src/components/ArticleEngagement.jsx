@@ -1,5 +1,6 @@
 import { Dialog } from "@base-ui/react/dialog";
-import { Check, Copy, Heart, Share2, X } from "lucide-react";
+import { Copy, Heart, Share2, X } from "lucide-react";
+import { toast } from "sonner";
 import { useState } from "react";
 
 const actionClassName =
@@ -7,33 +8,38 @@ const actionClassName =
 
 export default function ArticleEngagement({ post }) {
   const [loginDialogOpen, setLoginDialogOpen] = useState(false);
-  const [copyStatus, setCopyStatus] = useState("");
+  const articleUrl = window.location.href;
+  const encodedArticleUrl = encodeURIComponent(articleUrl);
+  const socialMediaLinks = [
+    {
+      name: "Facebook",
+      url: `https://www.facebook.com/share.php?u=${encodedArticleUrl}`,
+    },
+    {
+      name: "LinkedIn",
+      url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedArticleUrl}`,
+    },
+    {
+      name: "Twitter/X",
+      url: `https://twitter.com/share?url=${encodedArticleUrl}`,
+    },
+  ];
 
-  async function copyArticleLink() {
+  async function copyArticle() {
+    const articleContent = [
+      post.title,
+      post.description,
+      post.content,
+      articleUrl,
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+
     try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopyStatus("คัดลอกลิงก์บทความแล้ว");
+      await navigator.clipboard.writeText(articleContent);
+      toast.success("คัดลอกเนื้อหาบทความแล้ว");
     } catch {
-      setCopyStatus("คัดลอกลิงก์ไม่สำเร็จ กรุณาคัดลอก URL จากแถบที่อยู่");
-    }
-  }
-
-  async function shareArticle() {
-    if (!navigator.share) {
-      await copyArticleLink();
-      return;
-    }
-
-    try {
-      await navigator.share({
-        title: post.title,
-        text: post.description,
-        url: window.location.href,
-      });
-    } catch (error) {
-      if (error.name !== "AbortError") {
-        setCopyStatus("แชร์บทความไม่สำเร็จ");
-      }
+      toast.error("คัดลอกเนื้อหาบทความไม่สำเร็จ กรุณาตรวจสอบสิทธิ์การใช้ Clipboard");
     }
   }
 
@@ -54,26 +60,28 @@ export default function ArticleEngagement({ post }) {
         </button>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={copyArticleLink} className={actionClassName}>
-            {copyStatus === "คัดลอกลิงก์บทความแล้ว" ? (
-              <Check aria-hidden="true" className="size-4" />
-            ) : (
-              <Copy aria-hidden="true" className="size-4" />
-            )}
-            คัดลอกลิงก์
+          <button type="button" onClick={copyArticle} className={actionClassName}>
+            <Copy aria-hidden="true" className="size-4" />
+            คัดลอกบทความ
           </button>
-          <button type="button" onClick={shareArticle} className={actionClassName}>
+          <span className="inline-flex items-center gap-2 px-2 text-sm text-hero-muted">
             <Share2 aria-hidden="true" className="size-4" />
-            แชร์
-          </button>
+            แชร์ผ่าน
+          </span>
+          {socialMediaLinks.map(({ name, url }) => (
+            <a
+              key={name}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`แชร์บทความผ่าน ${name}`}
+              className={actionClassName}
+            >
+              {name}
+            </a>
+          ))}
         </div>
       </div>
-
-      {copyStatus && (
-        <p role="status" className="mt-3 text-sm text-hero-muted">
-          {copyStatus}
-        </p>
-      )}
 
       <form
         className="mt-7"
