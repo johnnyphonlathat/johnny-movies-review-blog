@@ -1,15 +1,13 @@
-import { ChevronDown } from "lucide-react";
-
-function DesktopCategoryFilter({
+function CategoryFilter({
   categories,
   selectedCategory,
   onSelectCategory,
 }) {
   return (
     <div
-      className="hidden items-center gap-1 overflow-x-auto md:flex"
+      className="flex flex-wrap items-center gap-2"
       role="group"
-      aria-label="Filter reviews by category"
+      aria-label="กรองรีวิวตามหมวดหมู่"
     >
       {categories.map((category) => {
         const isSelected = selectedCategory === category;
@@ -21,10 +19,10 @@ function DesktopCategoryFilter({
             aria-pressed={isSelected}
             disabled={isSelected}
             onClick={() => onSelectCategory(category)}
-            className={`shrink-0 rounded-lg px-4 py-2 text-sm transition-colors disabled:cursor-default ${
+            className={`shrink-0 rounded-full border px-4 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-blue disabled:cursor-default ${
               isSelected
-                ? "bg-[#d58a45] font-medium text-[#17120d]"
-                : "text-[#c6c0b7] hover:bg-[#35312d] hover:text-[#f5f1eb]"
+                ? "border-hero-red bg-hero-red font-semibold text-white shadow-[0_0_18px_rgba(230,70,80,0.24)]"
+                : "border-hero-border/70 bg-hero-panel/60 text-hero-muted hover:border-hero-blue/50 hover:bg-hero-blue/10 hover:text-hero-foreground"
             }`}
           >
             {category}
@@ -35,33 +33,4 @@ function DesktopCategoryFilter({
   );
 }
 
-function MobileCategoryFilter({
-  categories,
-  selectedCategory,
-  onSelectCategory,
-}) {
-  return (
-    <label className="flex flex-col gap-2 text-sm text-[#c6c0b7]">
-      <span>Category</span>
-      <span className="relative">
-        <select
-          className="h-11 w-full appearance-none rounded-lg border border-[#45413d] bg-[#121110] px-4 pr-10 text-[#f5f1eb] outline-none focus:border-[#d58a45] focus:ring-2 focus:ring-[#d58a45]/30"
-          value={selectedCategory}
-          onChange={(event) => onSelectCategory(event.target.value)}
-        >
-          {categories.map((category) => (
-            <option key={category} value={category}>
-              {category}
-            </option>
-          ))}
-        </select>
-        <ChevronDown
-          aria-hidden="true"
-          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#928d85]"
-        />
-      </span>
-    </label>
-  );
-}
-
-export { DesktopCategoryFilter, MobileCategoryFilter };
+export { CategoryFilter };

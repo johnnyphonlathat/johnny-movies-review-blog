@@ -1,22 +1,22 @@
 
 export default function HeroSection() {
   return (
-    <section id="about" className="mt-12 flex flex-col items-center gap-10 rounded-[20px] border border-[#393531] bg-[#191817] p-6 sm:p-10 lg:flex-row">
+    <section id="about" className="mt-12 flex flex-col items-center gap-10 rounded-[20px] border border-hero-border bg-hero-panel p-6 shadow-[0_16px_50px_rgba(0,0,0,0.28)] sm:p-10 lg:flex-row">
       <div className="flex-1">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-[#d58a45]">
+        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-hero-blue">
           A little more than a rating
         </p>
         <h1 className="text-4xl font-bold leading-tight text-[#f5f1eb] sm:text-[45px]">
           Stories worth
-          <span className="text-[#d58a45]"> staying for.</span>
+          <span className="text-hero-red"> staying for.</span>
         </h1>
 
-        <p className="my-5 max-w-xl leading-[1.8] text-[#b8b1a8]">
+        <p className="my-5 max-w-xl leading-[1.8] text-hero-muted">
           บันทึกรีวิวหนัง มุมมองหลังดูจบ และเรื่องราวเบื้องหลังที่ทำให้แต่ละเรื่องน่าจดจำ
         </p>
 
         <a
-          className="inline-flex rounded-[10px] bg-[#d58a45] px-[25px] py-[14px] font-medium text-[#17120d] no-underline transition-colors hover:bg-[#e6a462]"
+          className="inline-flex rounded-[10px] bg-hero-red px-[25px] py-[14px] font-semibold text-white no-underline transition-colors hover:bg-hero-red/85"
           href="#latest-articles-heading"
         >
           Explore reviews →

@@ -8,6 +8,14 @@
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Geist Variable', sans-serif;
+    --color-hero-red: var(--hero-red);
+    --color-hero-blue: var(--hero-blue);
+    --color-hero-gold: var(--hero-gold);
+    --color-hero-panel: var(--hero-panel);
+    --color-hero-panel-raised: var(--hero-panel-raised);
+    --color-hero-border: var(--hero-border);
+    --color-hero-muted: var(--hero-muted);
+    --color-hero-foreground: var(--hero-foreground);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -51,6 +59,14 @@
 :root {
     --background: oklch(0.13 0 0);
     --foreground: oklch(0.96 0.01 80);
+    --hero-red: #e64650;
+    --hero-blue: #4ea1ff;
+    --hero-gold: #f0c75e;
+    --hero-panel: #101a2b;
+    --hero-panel-raised: #17243a;
+    --hero-border: #2a3c58;
+    --hero-muted: #a7b3c8;
+    --hero-foreground: #f5f7fb;
     --card: oklch(0.18 0.005 60);
     --card-foreground: oklch(0.96 0.01 80);
     --popover: oklch(0.18 0.005 60);
@@ -127,4 +143,128 @@
   html {
     @apply font-sans;
     }
+}
+
+.cinematic-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 24%, rgb(230 70 80 / 14%), transparent 34%),
+    radial-gradient(ellipse at 82% 32%, rgb(78 161 255 / 18%), transparent 38%),
+    linear-gradient(180deg, #0b1019 0%, #11100f 72%, #080b11 100%);
+}
+
+.cinematic-backdrop::before,
+.cinematic-backdrop::after {
+  position: absolute;
+  inset: -35%;
+  content: "";
+}
+
+.cinematic-backdrop::before {
+  background: conic-gradient(
+    from 220deg at 52% 40%,
+    transparent 0deg 37deg,
+    rgb(230 70 80 / 10%) 38deg 40deg,
+    transparent 41deg 71deg,
+    rgb(78 161 255 / 10%) 72deg 74deg,
+    transparent 75deg 360deg
+  );
+  animation: cinematic-orbit 32s linear infinite;
+}
+
+.cinematic-backdrop::after {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgb(255 255 255 / 75%) 0.7px, transparent 1px),
+    radial-gradient(circle at 70% 65%, rgb(255 255 255 / 55%) 0.7px, transparent 1px);
+  background-size: 97px 83px, 131px 109px;
+  opacity: 0.24;
+  animation: cinematic-stars 38s linear infinite;
+}
+
+.cinematic-backdrop__city {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 22vh;
+  min-height: 120px;
+  opacity: 0.72;
+  background:
+    linear-gradient(#090d15, #090d15) 0% 100% / 8% 44% no-repeat,
+    linear-gradient(#0b111b, #0b111b) 9% 100% / 10% 68% no-repeat,
+    linear-gradient(#090d15, #090d15) 20% 100% / 7% 52% no-repeat,
+    linear-gradient(#0b111b, #0b111b) 28% 100% / 12% 84% no-repeat,
+    linear-gradient(#090d15, #090d15) 41% 100% / 9% 58% no-repeat,
+    linear-gradient(#0b111b, #0b111b) 51% 100% / 11% 72% no-repeat,
+    linear-gradient(#090d15, #090d15) 63% 100% / 8% 48% no-repeat,
+    linear-gradient(#0b111b, #0b111b) 72% 100% / 12% 88% no-repeat,
+    linear-gradient(#090d15, #090d15) 85% 100% / 7% 56% no-repeat,
+    linear-gradient(#0b111b, #0b111b) 93% 100% / 10% 70% no-repeat,
+    linear-gradient(to top, #080b11 0%, transparent 100%);
+}
+
+.cinematic-backdrop__energy {
+  position: absolute;
+  left: -40%;
+  width: 34vw;
+  height: 2px;
+  border-radius: 999px;
+  filter: blur(2px);
+  opacity: 0;
+  animation: cinematic-energy-sweep 13s ease-in-out infinite;
+}
+
+.cinematic-backdrop__energy--gold {
+  top: 28%;
+  background: linear-gradient(90deg, transparent, #f0c75e, transparent);
+}
+
+.cinematic-backdrop__energy--blue {
+  top: 62%;
+  width: 26vw;
+  background: linear-gradient(90deg, transparent, #4ea1ff, transparent);
+  animation-delay: -6s;
+  animation-duration: 16s;
+}
+
+@keyframes cinematic-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cinematic-stars {
+  to {
+    transform: translate3d(-48px, 30px, 0);
+  }
+}
+
+@keyframes cinematic-energy-sweep {
+  0%,
+  12% {
+    transform: translateX(0) rotate(-12deg);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 0.65;
+  }
+
+  55%,
+  100% {
+    transform: translateX(440vw) rotate(-12deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-backdrop::before,
+  .cinematic-backdrop::after,
+  .cinematic-backdrop__energy {
+    animation: none;
+  }
 }
